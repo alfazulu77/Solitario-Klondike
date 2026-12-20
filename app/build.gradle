@@ -10,8 +10,8 @@ android {
         applicationId "com.personale.solitario"
         minSdk 24
         targetSdk 34
-        versionCode 12
-        versionName "1.2.8"
+        versionCode 13
+        versionName "1.2.9"
         // data di compilazione, mostrata nell'etichetta versione
         buildConfigField "String", "BUILD_DATE", "\"${new Date().format('dd.MM.yy')}\""
         // "k" in fondo all'etichetta solo se l'APK e' firmato con la chiave fissa
@@ -29,12 +29,14 @@ android {
     def ksProps = new Properties()
     def ksFile = rootProject.file('keystore.properties')
     if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+    // trim(): toglie spazi o a-capo finiti per sbaglio nei segreti
+    def sec = { String name, String prop -> (System.getenv(name) ?: ksProps[prop])?.trim() }
     signingConfigs {
         fissa {
             storeFile file('solitario.keystore')
-            storePassword System.getenv('KEYSTORE_PASSWORD') ?: ksProps['storePassword']
-            keyAlias System.getenv('KEY_ALIAS') ?: ksProps['keyAlias']
-            keyPassword System.getenv('KEY_PASSWORD') ?: ksProps['keyPassword']
+            storePassword sec('KEYSTORE_PASSWORD', 'storePassword')
+            keyAlias sec('KEY_ALIAS', 'keyAlias')
+            keyPassword sec('KEY_PASSWORD', 'keyPassword')
         }
     }
 
