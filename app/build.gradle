@@ -1,0 +1,59 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.personale.solitario'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.personale.solitario"
+        minSdk 24
+        targetSdk 34
+        versionCode 11
+        versionName "1.2.7"
+        // data di compilazione, mostrata nell'etichetta versione
+        buildConfigField "String", "BUILD_DATE", "\"${new Date().format('dd.MM.yy')}\""
+        // "k" in fondo all'etichetta solo se l'APK e' firmato con la chiave fissa
+        buildConfigField "String", "KEY_SUFFIX", file('solitario.keystore').exists() ? "\"k\"" : "\"\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Chiave fissa: se app/solitario.keystore esiste, ogni APK e' firmato con quella chiave,
+    // cosi' gli aggiornamenti si installano sopra la versione precedente.
+    // Le password NON stanno nel progetto: arrivano dalle variabili d'ambiente
+    // (segreti di GitHub) oppure dal file keystore.properties (ignorato da git).
+    def ksProps = new Properties()
+    def ksFile = rootProject.file('keystore.properties')
+    if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+    signingConfigs {
+        fissa {
+            storeFile file('solitario.keystore')
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: ksProps['storePassword']
+            keyAlias System.getenv('KEY_ALIAS') ?: ksProps['keyAlias']
+            keyPassword System.getenv('KEY_PASSWORD') ?: ksProps['keyPassword']
+        }
+    }
+
+    buildTypes {
+        debug {
+            if (file('solitario.keystore').exists()) {
+                signingConfig signingConfigs.fissa
+            }
+        }
+        release {
+            minifyEnabled false
+            if (file('solitario.keystore').exists()) {
+                signingConfig signingConfigs.fissa
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

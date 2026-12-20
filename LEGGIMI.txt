@@ -1,0 +1,27 @@
+SOLITARIO - progetto Android Studio  (versione 1.2.7, codice 11)
+
+COMPILARE IN LOCALE
+1. File > Open e scegli questa cartella (quella con settings.gradle).
+2. Build > Build Bundle(s) / APK(s) > Build APK(s).
+   L'APK e' in app/build/outputs/apk/debug/app-debug.apk
+
+COMPILARE SU GITHUB
+Il file .github/workflows/build.yml compila da solo a ogni push.
+L'APK si scarica da Actions > ultima esecuzione > Artifacts > Solitario-apk,
+oppure dalla sezione Releases del repository.
+
+CHIAVE FISSA (la "k" nell'etichetta versione)
+Se esiste app/solitario.keystore l'APK e' firmato con quella chiave. Il file e le
+password NON sono nel repository: su GitHub arrivano dai segreti Actions
+(KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD); in locale metti il file
+in app/solitario.keystore e crea keystore.properties nella cartella principale:
+  storePassword=...
+  keyAlias=...
+  keyPassword=...
+Con la stessa chiave gli aggiornamenti si installano sopra la versione precedente.
+Senza chiave l'APK e' firmato con quella di prova e l'etichetta non ha la "k".
+
+ETICHETTA VERSIONE
+Nelle impostazioni (icona tavolozza) in fondo: vX (codice) . data di compilazione, + k se l'APK e' firmato con la chiave fissa.
+
+Il gioco e' in app/src/main/assets/index.html. Le icone sono in app/src/main/res/mipmap-*.
