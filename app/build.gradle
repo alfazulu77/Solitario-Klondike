@@ -10,8 +10,8 @@ android {
         applicationId "com.personale.solitario"
         minSdk 24
         targetSdk 34
-        versionCode 11
-        versionName "1.2.7"
+        versionCode 12
+        versionName "1.2.8"
         // data di compilazione, mostrata nell'etichetta versione
         buildConfigField "String", "BUILD_DATE", "\"${new Date().format('dd.MM.yy')}\""
         // "k" in fondo all'etichetta solo se l'APK e' firmato con la chiave fissa

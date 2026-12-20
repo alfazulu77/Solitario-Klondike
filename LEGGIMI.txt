@@ -1,4 +1,4 @@
-SOLITARIO - progetto Android Studio  (versione 1.2.7, codice 11)
+SOLITARIO - progetto Android Studio  (versione 1.2.8, codice 12)
 
 COMPILARE IN LOCALE
 1. File > Open e scegli questa cartella (quella con settings.gradle).
